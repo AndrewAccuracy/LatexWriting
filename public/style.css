@@ -1,0 +1,211 @@
+:root {
+  --bg: #f4efe7;
+  --panel: rgba(255, 251, 247, 0.88);
+  --line: rgba(78, 58, 42, 0.16);
+  --text: #1d1611;
+  --muted: #6a5646;
+  --accent: #b44f2d;
+  --accent-2: #23443c;
+  --shadow: 0 20px 60px rgba(52, 31, 17, 0.12);
+  --radius: 22px;
+  --mono: "SFMono-Regular", "Menlo", monospace;
+  --sans: "Avenir Next", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(180, 79, 45, 0.16), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(35, 68, 60, 0.2), transparent 34%),
+    linear-gradient(135deg, #f8f2ea 0%, #efe4d4 100%);
+}
+
+.page-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.sidebar,
+.editor-panel,
+.preview-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 28px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+}
+
+.editor-panel,
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: calc(100vh - 40px);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(78, 58, 42, 0.1);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+.muted,
+.status {
+  color: var(--muted);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+}
+
+textarea,
+#editor,
+pre {
+  font-family: var(--mono);
+}
+
+#editor {
+  border: 0;
+  resize: none;
+  flex: 1;
+  padding: 20px;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+button {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: var(--accent-2);
+  color: white;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+button.secondary {
+  background: #6f6559;
+}
+
+button.accent {
+  background: var(--accent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+#compile-log {
+  min-height: 180px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 12px;
+  margin: 0;
+  border-radius: 14px;
+  background: #1f1a17;
+  color: #f3e9df;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: white;
+}
+
+@media (max-width: 1100px) {
+  .page-shell,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-panel,
+  .preview-panel {
+    min-height: 60vh;
+  }
+}

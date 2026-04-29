@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local LaTeX Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Open-source Local Writer</p>
+          <h1>Local LaTeX Studio</h1>
+          <p class="muted">
+            本地写作、接 API 或 Ollama、异步编译，不把长时间编译绑死在一次 HTTP 请求里。
+          </p>
+        </div>
+
+        <section class="panel">
+          <h2>文档</h2>
+          <div class="row">
+            <input id="doc-id" value="default" />
+            <button id="load-doc">加载</button>
+          </div>
+          <button id="save-doc" class="secondary">保存当前文档</button>
+        </section>
+
+        <section class="panel">
+          <h2>模型配置</h2>
+          <label>Provider</label>
+          <select id="provider">
+            <option value="openai">OpenAI-compatible API</option>
+            <option value="ollama">Ollama</option>
+          </select>
+          <label>Base URL</label>
+          <input id="base-url" value="http://127.0.0.1:11434" />
+          <label>Model</label>
+          <input id="model" value="qwen2.5:7b" />
+          <label>API Key</label>
+          <input id="api-key" type="password" placeholder="OpenAI-compatible 时填写" />
+          <label>写作指令</label>
+          <textarea id="prompt" rows="7">请根据当前文档内容，补写一个更完整的摘要，并保持 LaTeX 可编译。</textarea>
+          <button id="generate-text">调用模型生成</button>
+        </section>
+
+        <section class="panel">
+          <h2>编译</h2>
+          <button id="compile-doc" class="accent">开始编译</button>
+          <p id="compile-state" class="status">尚未开始编译。</p>
+          <pre id="compile-log"></pre>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="editor-panel">
+          <div class="toolbar">
+            <span>LaTeX 编辑器</span>
+            <span id="save-state" class="muted">未保存</span>
+          </div>
+          <textarea id="editor" spellcheck="false"></textarea>
+        </section>
+
+        <section class="preview-panel">
+          <div class="toolbar">
+            <span>PDF 预览</span>
+            <span id="pdf-state" class="muted">等待编译结果</span>
+          </div>
+          <iframe id="pdf-frame" title="PDF preview"></iframe>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

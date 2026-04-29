@@ -1,0 +1,11 @@
+{
+  "name": "latex-writing-platform",
+  "version": "0.1.0",
+  "description": "Local open-source LaTeX writing platform with LLM integrations and robust async compilation.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT"
+}

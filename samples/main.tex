@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{Local LaTeX Studio Demo}
+\author{Open Source Workspace}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+这是一个本地 LaTeX 写作平台的示例文档。你可以在左侧编辑源码，调用本地或远程模型补写内容，再发起异步编译。
+\end{abstract}
+
+\section{Why Async Compilation}
+传统的同步编译接口常常把一次编译绑定到单个 HTTP 请求。一旦编译时间长、日志多、前端页面切换或代理超时，任务就容易失败。
+
+这个项目改为：
+\begin{itemize}
+  \item 前端提交编译任务；
+  \item 后端在独立工作目录中执行编译；
+  \item 前端轮询任务状态与日志；
+  \item 编译完成后单独获取 PDF。
+\end{itemize}
+
+\section{Next Steps}
+你可以把这里换成论文、报告、讲义或者书稿，然后接入你常用的模型和模板。
+
+\end{document}
